@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Orders</title>
+  <link rel="stylesheet" href="/css/yourOrders.css">
+  <script src="/js/sellerOrders.js" defer></script>
+</head>
+<body>
+
+<%- include('partials/nav') %>
+ <%- include('partials/header') %>
+  <h1>Your Orders (Seller)</h1>
+
+  <% if (!orders || orders.length === 0) { %>
+    <p class="empty">No orders yet.</p>
+  <% } else { %>
+
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Buyer</th>
+          <th>Qty</th>
+          <th>Order Status</th>
+          <th>Payment Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% orders.forEach(o => { 
+             // o is one order, with orderItems array (we show one row per item)
+             o.orderItems.forEach(item => {
+        %>
+         <tr class="order-row"
+          data-phone="<%= o.shippingAddress.phone %>"
+             data-order-id="<%= o._id %>">
+            <td class="prod">
+              <img class="prod-img" src="<%= item.product && item.product.images && item.product.images.length ? item.product.images[0] : '/images/no-image.jpg' %>" alt="<%= item.product ? item.product.name : 'Product' %>">
+              <div class="prod-meta">
+                <div class="prod-name"><%= item.product ? item.product.name : 'Unknown' %></div>
+                <div class="prod-price">₹<%= item.price %></div>
+              </div>
+            </td>
+
+            <td class="buyer">
+              <div><strong><%= o.user ? (o.user.firstName || o.user.name || 'Buyer') : 'Buyer' %></strong></div>
+              <div class="buyer-phone"><%= o.user ? (o.user.phone || '') : '' %></div>
+            </td>
+
+            <td class="qty"><%= item.quantity %></td>
+
+            <td class="order-status"><%= o.status %></td>
+
+            <td class="payment-status"><%= o.paymentStatus %></td>
+
+            <td class="actions" 
+                data-order-id="<%= o._id %>"
+                    data-phone="<%= o.shippingAddress.phone %>"
+              <!-- Status: only show next allowed option -->
+              <select class="statusSelect">
+                <option disabled selected>Update</option>
+
+                <% if (o.allowedNextStatus === 'Packed') { %>
+                  <option value="Packed">Mark Packed</option>
+                <% } %>
+
+                <% if (o.allowedNextStatus === 'Dispatched') { %>
+                  <option value="Dispatched">Mark Dispatched</option>
+                <% } %>
+
+                <% if (o.allowedNextStatus === 'Out for Delivery') { %>
+                  <option value="Out for Delivery">Mark Out for Delivery</option>
+                <% } %>
+
+                <% if (o.allowedNextStatus === 'Delivered') { %>
+                  <option value="Delivered">Mark Delivered (OTP)</option>
+                <% } %>
+              </select>
+        
+
+              <!-- Payment -->
+              <select class="paymentSelect">
+                <option disabled selected>Payment</option>
+                <option value="Verifying Payment">Verifying Payment</option>
+                <option value="Paid">Paid</option>
+                <option value="Failed">Failed</option>
+              </select>
+            </td>
+          </tr>
+        <%   }); // item loop
+           }); // order loop
+        %>
+      </tbody>
+    </table>
+
+  <% } %>
+
+  <!-- Confirm modal (used for status & payment updates) -->
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="confirmTitle">Are you sure?</h3>
+      <p id="confirmText"></p>
+      <div class="modal-actions">
+        <button id="confirmYes" class="btn primary">Confirm</button>
+        <button id="confirmNo" class="btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OTP modal (for Delivered) -->
+  <div id="otpModal" class="modal hidden">
+    <div class="modal-box">
+      <h3>Enter OTP sent to buyer</h3>
+      <input id="otpInput" type="text" placeholder="6-digit OTP" maxlength="6" />
+      <div class="modal-actions">
+        <button id="otpSubmit" class="btn primary">Submit OTP</button>
+        <button id="otpCancel" class="btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+<div id="deliveryOtpPopup" style="
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.7);
+  justify-content:center;
+  align-items:center;
+">
+  <div style="
+    background:#fff;
+    padding:20px;
+    width:300px;
+    text-align:center;
+    border-radius:10px;
+  ">
+    <h3>Enter Delivery OTP</h3>
+    <input id="deliveryOtpInput" type="text" placeholder="OTP" style="padding:10px; width:90%;">
+    <br><br>
+    <button id="submitDeliveryOtp" style="padding:10px 20px;">Submit</button>
+  </div>
+</div>
+</body>
+</html>
+<script>
+document.querySelectorAll(".statusSelect").forEach(select => {
+
+  select.addEventListener("change", async function () {
+
+    const chosen = this.value;
+
+    // Only trigger OTP when Delivered selected
+    if (chosen !== "Delivered") return;
+
+    const row = this.closest("tr");
+
+    const phone = row.dataset.phone;
+    const orderId = row.dataset.orderId;
+
+    // Send OTP
+    const sendRes = await fetch("/seller/send-delivery-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone, orderId })
+    });
+
+    const sendData = await sendRes.json();
+
+    if (!sendData.success) {
+      alert("Failed to send OTP: " + sendData.message);
+      this.value = "Update"; // reset dropdown
+      return;
+    }
+
+    // Show OTP popup
+    document.getElementById("deliveryOtpPopup").style.display = "flex";
+
+    document.getElementById("submitDeliveryOtp").onclick = async () => {
+
+      const otp = document.getElementById("deliveryOtpInput").value.trim();
+
+      const verifyRes = await fetch("/seller/verify-delivery-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone, otp, orderId })
+      });
+
+      const verifyData = await verifyRes.json();
+
+      if (verifyData.success) {
+        alert("Order Delivered Successfully!");
+        location.reload();
+      } else {
+        alert("Incorrect OTP.");
+      }
+    };
+  });
+});
+</script>

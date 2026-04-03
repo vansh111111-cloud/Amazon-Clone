@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify OTP - Amazon Clone</title>
+  <link rel="stylesheet" href="/css/register.css" />
+</head>
+<body>
+  <div class="register-container">
+    <div class="form-card">
+      <h1 class="logo">amazon<span>.in</span></h1>
+      <h2>Verify OTP</h2>
+
+      <form action="/verify-otp" method="POST">
+        <input type="hidden" name="phone" value="<%= phone %>" />
+
+        <label>Enter OTP sent to <%= phone %></label>
+        <input type="text" name="otp" required maxlength="6" minlength="6" />
+
+        <button type="submit">Verify & Create Account</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

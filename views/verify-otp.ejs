@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon OTP Verification</title>
+    <link rel="stylesheet" href="/css/register.css" />
+  </head>
+
+  <body>
+    <div class="register-container">
+      <h1>Verify your phone number</h1>
+      <p>
+        We've sent a 6-digit OTP to your number
+        <strong><%= phone %></strong>
+      </p>
+
+      <form action="/verify-otp" method="POST">
+        <input type="hidden" name="phone" value="<%= phone %>" />
+
+        <label>Enter OTP</label>
+        <input
+          type="text"
+          name="otp"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          placeholder="Enter 6-digit code"
+          required
+        />
+
+        <button type="submit">Verify OTP</button>
+      </form>
+
+      <p class="note">
+        Didn’t receive the code? Wait a moment or check your network signal.
+      </p>
+    </div>
+  </body>
+</html>

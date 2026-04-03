@@ -1,0 +1,98 @@
+/* GLOBAL */
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(135deg, #eceff3, #f7f7f7);
+  margin: 0;
+  padding: 0;
+  animation: fadeInBody 0.6s ease-out;
+}
+
+@keyframes fadeInBody {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* CONTAINER */
+.address-container {
+  background: rgba(255, 255, 255, 0.95);
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 32px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  animation: slideUp 0.7s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #222;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  animation: fadeDown 0.6s ease-out;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* FORM */
+.address-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.address-form label {
+  font-weight: 600;
+  margin: 8px 0 4px;
+  color: #333;
+}
+
+/* INPUTS */
+.address-form input {
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+  transition: 0.3s ease;
+}
+
+.address-form input:focus {
+  border-color: #ffa41c;
+  box-shadow: 0 0 8px rgba(255,164,28,0.4);
+  transform: scale(1.02);
+}
+
+/* SAVE BUTTON */
+.btn-save {
+  margin-top: 22px;
+  padding: 12px;
+  background: linear-gradient(135deg, #ffa41c, #ff8c00);
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  cursor: pointer;
+  color: #111;
+  font-weight: 700;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255,140,0,0.35);
+}
+
+.btn-save:hover {
+  background: linear-gradient(135deg, #ff8c00, #e87b00);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 6px 20px rgba(255,140,0,0.45);
+}
+
+.btn-save:active {
+  transform: scale(0.98);
+}

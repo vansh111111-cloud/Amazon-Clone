@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= product.name %> | Amazon Clone</title>
+  <link rel="stylesheet" href="/public/css/product.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 0;
+    }
+
+    .product-container {
+      display: flex;
+      gap: 30px;
+      background: #fff;
+      margin: 30px auto;
+      width: 90%;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+   .product-image {
+     text-align: center;
+   }
+   
+   .product-image img {
+     width: 100%;
+     max-width: 300px;   /* control size */
+     height: auto;       /* keep aspect ratio */
+     border-radius: 10px;
+     object-fit: cover;
+   }
+
+    .product-details {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .product-details h2 {
+      margin: 0;
+      font-size: 24px;
+      color: #111;
+    }
+
+    .price {
+      color: #B12704;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .stock {
+      color: green;
+      font-weight: bold;
+    }
+
+    .buy-btn {
+      background: #FFA41C;
+      color: black;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 150px;
+    }
+
+    .buy-btn:hover {
+      background: #F7CA00;
+    }
+
+    .similar-section {
+      width: 90%;
+      margin: 40px auto;
+    }
+
+    .similar-section h3 {
+      margin-bottom: 15px;
+    }
+
+    .similar-products {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .similar-card {
+      background: white;
+      border-radius: 10px;
+      padding: 10px;
+      width: 200px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .similar-card img {
+      max-width: 100%;
+      height: 150px;
+      object-fit: contain;
+    }
+
+    .similar-card a {
+      text-decoration: none;
+      color: black;
+    }
+
+    .similar-card:hover {
+      transform: scale(1.02);
+      transition: 0.2s;
+    }
+  </style>
+</head>
+<body>
+
+<%- include('partials/nav') %>
+ <%- include('partials/header') %>
+  <div class="product-container">
+    <div class="product-image">
+
+    <img 
+      src="<%= product.images?.[0] || '/images/no-image.jpg' %>" 
+      alt="<%= product.name %>"
+    />
+    </div>
+    
+    <div class="product-details">
+      <h2><%= product.name %></h2>
+      <p class="price">₹<%= product.price %></p>
+      <p><b>Category:</b> <%= product.category %></p>
+      <p><b>Description:</b> <%= product.description %></p>
+      <p><b>Stock:</b> 
+        <% if (product.stock > 0) { %>
+          <span class="stock">In Stock</span>
+        <% } else { %>
+          <span style="color: red;">Out of Stock</span>
+        <% } %>
+      </p>
+      <button class="buy-btn" onclick="window.location.href='/products/<%= product._id %>/buy'">
+        Buy Now
+      </button>
+    </div>
+  </div>
+
+  <div class="similar-section">
+    <h3>Similar Products</h3>
+    <div class="similar-products">
+      <% similarProducts.forEach(p => { %>
+        <div class="similar-card">
+          <a href="/products/<%= p._id %>">
+            <img 
+              src="<%= p.images?.[0] || '/images/no-image.jpg' %>" 
+              alt="<%= p.name %>"
+            />
+            <h4><%= p.name %></h4>
+            <p>₹<%= p.price %></p>
+          </a>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</body>
+</html>

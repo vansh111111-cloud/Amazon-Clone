@@ -1,0 +1,130 @@
+/* Smooth Page Fade-In */
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(135deg, #f3f3f3, #e8edf3);
+  margin: 0;
+  padding: 0;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Main Container with Glass Effect */
+.confirm-container {
+  max-width: 750px;
+  margin: 50px auto;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  animation: floatUp 0.6s ease-out;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Heading Animation */
+.confirm-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #232f3e;
+  font-weight: 700;
+  position: relative;
+  animation: slideDown 0.7s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Product Block */
+.product-section {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 15px;
+  transition: 0.3s;
+  animation: fadeSlide 0.7s ease-in-out;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.product-section:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 18px rgba(0,0,0,0.08);
+  border-radius: 10px;
+}
+
+/* Product Image */
+.product-section img {
+  width: 130px;
+  border-radius: 10px;
+  transition: 0.3s;
+  transform: translateZ(0);
+}
+
+.product-section img:hover {
+  transform: scale(1.05) rotate(1deg);
+}
+
+/* Address + Payment */
+.address-section, 
+.payment-section {
+  margin-top: 22px;
+  opacity: 0;
+  animation: fadeAppear 0.8s ease forwards;
+}
+
+@keyframes fadeAppear {
+  to { opacity: 1; }
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.confirm-btn {
+  background: linear-gradient(135deg, #ff9900, #ffad33);
+  border: none;
+  padding: 12px 25px;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(255,153,0,0.4);
+}
+
+.confirm-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(255,153,0,0.55);
+}
+
+.cancel-btn {
+  text-decoration: none;
+  background: #d6d6d6;
+  padding: 12px 25px;
+  color: #000;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.cancel-btn:hover {
+  background: #c0c0c0;
+  transform: scale(1.05);
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirm Your Order</title>
+  <link rel="stylesheet" href="/css/confirmOrder.css" />
+</head>
+<body>
+  <div class="confirm-container">
+    <h2>Confirm Your Order</h2>
+
+    <div class="product-section">
+      <img src="<%= product.image %>" alt="<%= product.name %>" />
+      <div>
+        <h3><%= product.name %></h3>
+        <p>Price: ₹<%= product.price %></p>
+        <p>Quantity: <%= quantity %></p>
+        <h4>Total: ₹<%= total %></h4>
+      </div>
+    </div>
+
+  <div class="address-section">
+    <h3>Delivery Address</h3>
+    <% if (shippingAddress) { %>
+      <p><strong><%= shippingAddress.fullName %></strong></p>
+      <p><%= shippingAddress.houseNo %>, <%= shippingAddress.street %></p>
+      <p><%= shippingAddress.city %> - <%= shippingAddress.pincode %></p>
+      <p><%= shippingAddress.state %>, <%= shippingAddress.country %></p>
+      <p>Phone: <%= shippingAddress.phone %></p>
+      <a href="/user/edit-address" class="edit-address">Edit Address</a>
+    <% } else { %>
+      <p>No address found. <a href="/address/add">Add Address</a></p>
+    <% } %>
+  </div>
+
+    <div class="payment-section">
+      <h3>Payment Method</h3>
+      <p>Cash on Delivery</p>
+    </div>
+
+    <div class="buttons">
+      <form action="/order/place" method="POST">
+        <input type="hidden" name="productId" value="<%= product._id %>" />
+        <input type="hidden" name="quantity" value="<%= quantity %>" />
+        <input type="hidden" name="paymentMethod" value="cod" />
+        <button type="submit" class="confirm-btn">Confirm Order</button>
+      </form>
+
+      <a href="/products/<%= product._id %>" class="cancel-btn">Cancel</a>
+    </div>
+  </div>
+</body>
+</html>

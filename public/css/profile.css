@@ -1,0 +1,101 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+/* Container */
+.profile-container {
+  padding: 15px;
+  padding-bottom: 80px; /* space for bottom nav */
+}
+
+/* Header */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Profile Image */
+.profile-img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ddd;
+}
+
+/* Info */
+.profile-info h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* Edit Button */
+.edit-btn {
+  font-size: 13px;
+  color: #007bff;
+  text-decoration: none;
+}
+
+/* Menu */
+.profile-menu {
+  margin-top: 15px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Menu Items */
+.profile-menu a {
+  display: block;
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+}
+
+.profile-menu a:hover {
+  background: #f8f8f8;
+}
+
+/* Logout */
+.logout-section {
+  margin-top: 20px;
+}
+
+.logout-btn {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  background: #ff4d4d;
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.logout-btn:hover {
+  background: #e60000;
+}
+
+/* Mobile Fix */
+@media (max-width: 500px) {
+  .profile-header {
+    flex-direction: row;
+  }
+
+  .profile-img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .profile-info h2 {
+    font-size: 16px;
+  }
+}

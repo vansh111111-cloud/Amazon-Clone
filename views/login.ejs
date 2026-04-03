@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Amazon</title>
+    <link rel="stylesheet" href="/css/login.css" />
+  </head>
+  <body>
+    <div class="login-container">
+      <h1>Login to your account</h1>
+      <form action="/login" method="POST">
+        <label>Phone Number</label>
+        <input
+          type="tel"
+          name="phone"
+          placeholder="Enter your mobile number"
+          required
+          pattern="[0-9]{10}"
+        />
+
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          placeholder="Enter your password"
+          required
+        />
+
+        <button type="submit">Login</button>
+      </form>
+
+      <p class="note">
+        Don’t have an account?
+        <a href="/register">Register here</a>
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings</title>
+  <link rel="stylesheet" href="/css/setting.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+ 
+<%- include('partials/nav') %>
+ <%- include('partials/header') %>
+  <!-- Settings Page -->
+  <section class="settings-container">
+    <h1>Settings</h1>
+
+    <div class="setting-item">
+      <i class="fa-solid fa-user"></i>
+      <span>Profile</span>
+      <i class="fa-solid fa-chevron-right"></i>
+    </div>
+    <!-- Show only if user role is seller -->
+    <% if (user && user.role === "seller") { %>
+      <a href="/seller/yourOrders" class="seller-link">
+        <div class="setting-item">
+          <i class="fa-solid fa-box"></i>
+          <span>Seller Orders</span>
+          <i class="fa-solid fa-chevron-right"></i>
+        </div>
+      </a>
+    <% } %>
+
+    <div class="setting-item">
+      <i class="fa-solid fa-bell"></i>
+      <span>Notifications</span>
+      <i class="fa-solid fa-chevron-right"></i>
+    </div>
+
+    <div class="setting-item">
+      <i class="fa-solid fa-lock"></i>
+      <span>Privacy</span>
+      <i class="fa-solid fa-chevron-right"></i>
+    </div>
+
+    <div class="setting-item">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Security</span>
+      <i class="fa-solid fa-chevron-right"></i>
+    </div>
+
+    <div class="setting-item" id="roleSetting">
+      <i class="fa-solid fa-user-gear"></i>
+      <span>Role</span>
+      <i class="fa-solid fa-chevron-right"></i>
+    </div>
+
+    <div class="setting-item">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>About</span>
+      <i class="fa-solid fa-chevron-right"></i>
+    </div>
+
+  </section>
+
+  <script src="/js/setting.js"></script>
+  <script>
+  document.querySelectorAll('.setting-item').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      this.style.setProperty('--x', (e.clientX - rect.left) + 'px');
+      this.style.setProperty('--y', (e.clientY - rect.top) + 'px');
+    });
+  });
+  </script>
+</body>
+</html>

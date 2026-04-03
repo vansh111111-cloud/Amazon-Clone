@@ -1,0 +1,166 @@
+/* Full page animation */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f3f3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  animation: fadePage 0.8s ease-out;
+}
+
+@keyframes fadePage {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Login Card */
+.login-container {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 14px;
+  width: 350px;
+  text-align: center;
+  position: relative;
+
+  /* Soft floating effect */
+  animation: floatUp 1s ease-out, softFloat 4s ease-in-out infinite;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes softFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Heading */
+.login-container h1 {
+  color: #232f3e;
+  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  animation: glowTitle 2s infinite alternate ease-in-out;
+}
+
+/* Title Glow */
+@keyframes glowTitle {
+  0% { text-shadow: 0 0 5px #232f3e55; }
+  100% { text-shadow: 0 0 12px #232f3e; }
+}
+
+/* Labels */
+.login-container label {
+  display: block;
+  text-align: left;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #111;
+  font-size: 14px;
+  animation: fadeLabel 0.8s ease-out;
+}
+
+@keyframes fadeLabel {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Input Fields */
+.login-container input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+
+  transition: all 0.25s ease-in-out;
+}
+
+/* Focus animation + glow */
+.login-container input:focus {
+  border-color: #febd69;
+  box-shadow: 0 0 10px rgba(254, 189, 105, 0.6);
+  transform: scale(1.02);
+  outline: none;
+}
+
+/* Button */
+.login-container button {
+  width: 100%;
+  background-color: #febd69;
+  color: #111;
+  border: none;
+  padding: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: all 0.25s ease-in-out;
+
+  /* Button entry */
+  animation: fadeBtn 0.9s ease-out;
+}
+
+@keyframes fadeBtn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hover effects */
+.login-container button:hover {
+  background-color: #f3a847;
+  box-shadow: 0 8px 18px rgba(243, 168, 71, 0.4);
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* Click ripple effect */
+.login-container button:active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: ripple 0.5s linear;
+}
+
+@keyframes ripple {
+  to {
+    opacity: 0;
+    transform: scale(18);
+  }
+}
+
+/* Note Section */
+.note {
+  margin-top: 15px;
+  font-size: 14px;
+  opacity: 0;
+  animation: fadeNote 1s ease forwards 0.5s;
+}
+
+@keyframes fadeNote {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Links */
+.note a {
+  color: #007185;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.2s ease-in-out;
+}
+
+.note a:hover {
+  text-decoration: underline;
+  color: #004c5a;
+}

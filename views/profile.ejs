@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- ✅ Mobile Responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Profile</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+
+  <!-- ✅ Header -->
+  <%- include('partials/header') %>
+
+  <div class="profile-container">
+
+    <!-- 🔹 Profile Header -->
+    <div class="profile-header">
+      
+      <!-- ✅ FIXED IMAGE -->
+      <img 
+        src="<%= user && user.profileImage ? user.profileImage : '/images/default-user.jpg' %>" 
+        alt="User"
+        class="profile-img"
+      />
+
+      <!-- ✅ FIXED NAME -->
+      <div class="profile-info">
+        <h2><%= user && user.name ? user.name : 'Guest User' %></h2>
+        <a href="/profile/edit" class="edit-btn">✏️ Edit</a>
+      </div>
+
+    </div>
+
+    <!-- 🔹 Menu -->
+    <div class="profile-menu">
+
+      <a href="/orders">📦 My Orders</a>
+
+      <a href="/address">📍 My Address</a>
+
+      <a href="/wishlist">❤️ Wishlist</a>
+
+      <a href="/setting">⚙️ Settings</a>
+
+      <a href="/security">🔐 Security</a>
+
+    </div>
+
+    <!-- 🔹 Logout -->
+    <div class="logout-section">
+      <a href="/profile/logout" class="logout-btn">🚪 Logout</a>
+    </div>
+
+  </div>
+
+  <!-- ✅ Bottom Nav -->
+  <%- include('partials/nav') %>
+
+</body>
+</html>

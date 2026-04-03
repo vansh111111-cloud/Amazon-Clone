@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Orders</title>
+  <link rel="stylesheet" href="/css/you.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  
+<%- include('partials/nav') %>
+ <%- include('partials/header') %>
+  <div class="orders-container">
+    <h2>Your Orders</h2>
+
+    <% if (orders.length === 0) { %>
+      <p class="no-orders">You have no orders yet.</p>
+    <% } else { %>
+      <% orders.forEach(order => { %>
+        <div class="order-card">
+          <div class="order-header">
+            <span><b>Order ID:</b> <%= order.transactionId %></span>
+            <span class="status <%= order.status.toLowerCase().replace(/ /g, '-') %>">
+              <%= order.status %>
+            </span>
+          </div>
+
+        <% order.orderItems.forEach(item => { %>
+          <div class="order-item">
+        
+            <% if (item.product) { %>
+              <img src="<%= item.product.images && item.product.images.length 
+                ? item.product.images[0] 
+                : '/images/no-image.jpg' %>"
+                alt="<%= item.product.name %>">
+        
+              <div class="item-info">
+                <h3><%= item.product.name %></h3>
+                <p>₹<%= item.price %></p>
+                <p>Quantity: <%= item.quantity %></p>
+              </div>
+        
+            <% } else { %>
+              <div class="item-info">
+                <h3>⚠️ Product not available</h3>
+                <p>₹<%= item.price %></p>
+                <p>Quantity: <%= item.quantity %></p>
+              </div>
+            <% } %>
+        
+          </div>
+        <% }) %>
+
+          <div class="order-footer">
+            <span><b>Total:</b> ₹<%= order.totalAmount %></span>
+            <span><b>Payment:</b> <%= order.paymentStatus %></span>
+          </div>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+
+  <script src="/js/you.js"></script>
+</body>
+</html>

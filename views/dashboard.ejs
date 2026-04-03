@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<%- include('partials/nav') %>
+  <%- include('partials/header') %>
+
+  <section class="search-history" id="searchHistory"></section>
+<% if (query) { %>
+  <h2 style="color:white; padding:10px;">
+    Results for "<%= query %>"
+  </h2>
+<% } %>
+
+  <main class="product-container" id="productContainer">
+    <% if (products && products.length > 0) { %>
+      <% products.forEach(product => { %>
+        <div class="product-card" onclick="window.location.href='/products/<%= product._id %>'">
+
+      <a href="/products/<%= product._id %>">
+        <img src="<%= product.images && product.images.length ? product.images[0] : '/images/no-image.jpg' %>" alt="<%= product.name %>">
+      </a>
+          <div class="product-info">
+            <h3><%= product.name %></h3>
+            <p>₹<%= product.price %></p>
+          </div>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p class="no-products">No products available</p>
+    <% } %>
+  </main>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

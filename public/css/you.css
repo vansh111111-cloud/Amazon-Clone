@@ -1,0 +1,158 @@
+/* BASE */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #eef0f3, #f3f3f3);
+  margin: 0;
+  padding-bottom: 70px;
+
+  /* Page fade animation */
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* CONTAINER */
+.orders-container {
+  width: 90%;
+  margin: 80px auto;
+  animation: slideIn 0.7s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.orders-container h2 {
+  text-align: center;
+  color: #232f3e;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+  margin-bottom: 25px;
+
+  /* Title glow */
+  animation: glow 3s infinite ease-in-out;
+}
+
+@keyframes glow {
+  0%,100% { text-shadow: 0 0 3px #232f3e; }
+  50% { text-shadow: 0 0 12px rgba(35,47,62,0.4); }
+}
+
+/* ORDER CARD */
+.order-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+
+  /* Hover Lift + Soft Glow */
+  transition: 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.order-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* Subtle animated edge shine on hover */
+.order-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.5),
+    transparent
+  );
+  transition: 0.4s;
+}
+
+.order-card:hover::after {
+  left: 100%;
+}
+
+/* ORDER HEADER + FOOTER */
+.order-header, .order-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #333;
+}
+
+/* ITEM ROW */
+.order-item {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+  animation: fadeUp 0.7s ease;
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.order-item img {
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  margin-right: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* ITEM INFO */
+.item-info h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #111;
+}
+
+/* STATUS BADGE */
+.status {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 13px;
+  text-transform: capitalize;
+  animation: pulse 1.8s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+/* COLORS */
+.status.ordered { background-color: #ffecb3; color: #7f6000; }
+.status.packed { background-color: #ffe082; color: #7f5200; }
+.status.dispatched { background-color: #90caf9; color: #0d47a1; }
+.status.out-for-delivery { background-color: #80cbc4; color: #004d40; }
+.status.delivered { background-color: #a5d6a7; color: #1b5e20; animation: none; }
+.status.cancelled { background-color: #ef5350; color: white; animation: none; }
+
+/* NO ORDERS */
+.no-orders {
+  text-align: center;
+  color: gray;
+  margin-top: 50px;
+  font-size: 18px;
+  animation: fadeInSlow 1.2s ease;
+}
+
+@keyframes fadeInSlow {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

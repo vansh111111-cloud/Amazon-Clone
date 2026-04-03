@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Address</title>
+  <link rel="stylesheet" href="/css/address.css" />
+</head>
+<body>
+  <%- include('partials/nav', { user }) %>
+
+  <div class="address-container">
+    <h2>Add New Address</h2>
+    <form action="/address/add" method="POST" class="address-form">
+     
+
+      <label>House No. / Building</label>
+      <input type="text" name="houseNo" required />
+
+      <label>Street / Area</label>
+      <input type="text" name="street" required />
+
+      <label>City</label>
+      <input type="text" name="city" required />
+
+      <label>State</label>
+      <input type="text" name="state" required />
+
+      <label>Pincode</label>
+      <input type="text" name="pincode" required />
+
+      <label>Country</label>
+      <input type="text" name="country" value="India" />
+
+      <button type="submit" class="btn-save">Save Address</button>
+    </form>
+  </div>
+</body>
+</html>

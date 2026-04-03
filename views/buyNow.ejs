@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy Now - <%= product.name %></title>
+  <link rel="stylesheet" href="/css/buyNow.css" />
+</head>
+<body>
+  <%- include('partials/nav', { user }) %>
+
+ <%- include('partials/header') %>
+  <div class="buy-container">
+    <div class="product-summary">
+      <img src="<%= product.images && product.images.length ? product.images[0] : '/images/no-image.jpg' %>" alt="<%= product.name %>" />
+      <div>
+        <h2><%= product.name %></h2>
+        <p class="price">₹<%= product.price %></p>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" id="quantity" min="1" max="<%= product.stock %>" value="1" />
+        </div>
+        <p id="totalPrice">Total: ₹<%= product.price %></p>
+      </div>
+    </div>
+
+    <div class="address-section">
+      <h3>Delivery Address</h3>
+      <% if (user && user.address && user.address.length > 0) { %>
+        <% let addr = user.address[0]; %>
+        <div class="address-box">
+          <p><strong><%= addr.fullName %></strong></p>
+          <p><%= addr.houseNo %>, <%= addr.street %></p>
+          <p><%= addr.city %> - <%= addr.pincode %></p>
+          <p><%= addr.state %>, <%= addr.country %></p>
+          <p><strong>Phone:</strong> <%= addr.phone %></p>
+          <a href="/user/edit-address" class="edit-address">Edit Address</a>
+        </div>
+      <% } else { %>
+        <p>No saved address found.</p>
+        <a href="/address/add" class="add-address-btn">+ Add New Address</a>
+      <% } %>
+    </div>
+
+    <div class="payment-section">
+      <h3>Payment Method</h3>
+      <div class="payment-options">
+       </div> 
+       </div>
+
+      <form id="placeOrderForm" method="POST">
+              <input type="hidden" name="productId" value="<%= product._id %>">
+        <input type="hidden" name="quantity" value="<%= quantity %>">
+<% if (user && user.address && user.address.length > 0) { %>
+  <% let addr = user.address[0]; %>
+  <input type="hidden" name="fullName" value="<%= addr.fullName || '' %>">
+  <input type="hidden" name="phone" value="<%= addr.phone||'' %>">
+  <input type="hidden" name="address" value="<%= addr.houseNo + ', ' + addr.street ||''%>">
+  <input type="hidden" name="city" value="<%= addr.city||'' %>">
+  <input type="hidden" name="state" value="<%= addr.state ||' '%>">
+  <input type="hidden" name="Code" value="<%= addr.pincode || '' %>">
+<% } %>
+      
+        <!-- Payment options -->
+        <div class="payment-options">
+          <label>
+            <input type="radio" name="paymentMethod" value="cod" checked> Cash on Delivery
+          </label>
+          <label>
+            <input type="radio" name="paymentMethod" value="online"> Online Payment
+          </label>
+        </div>
+      
+        <button type="submit" class="place-order-btn">Place Order</button>
+      </form>
+        </div>
+
+      <script>
+        const form = document.getElementById("placeOrderForm");
+      
+        form.addEventListener("submit", function (e) {
+          const selectedPayment = form.querySelector('input[name="paymentMethod"]:checked').value;
+      
+          // dynamically choose route
+          if (selectedPayment === "cod") {
+            form.action = "/orders/confirm"; // COD route
+          } else {
+            form.action = "/orders/payment"; // Online payment route
+          }
+        });
+      </script>
+    
+
+  <script>
+    // 🧮 Update total price on quantity change
+    const qtyInput = document.getElementById('quantity');
+    const total = document.getElementById('totalPrice');
+    const price = <%= product.price %>;
+
+    qtyInput.addEventListener('input', () => {
+      const q = parseInt(qtyInput.value) || 1;
+      total.textContent = 'Total: ₹' + (price * q);
+    });
+  </script>
+
+  <script>
+  const form = document.getElementById("placeOrderForm");
+  form.addEventListener("submit", function(e) {
+    const fullName = form.querySelector('input[name="fullName"]').value;
+    const addr = form.querySelector('input[name="address"]').value;
+  
+    if (!fullName || !addr) {
+      e.preventDefault();
+      alert("Please add a delivery address before submitting the order.");
+      return false;
+    }
+  
+    
+  </script>
+</body>
+</html>

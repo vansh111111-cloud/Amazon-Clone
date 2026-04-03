@@ -1,0 +1,173 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Amazon Ember", Arial, sans-serif;
+}
+
+/* Smooth page fade-in */
+body {
+  background-color: #eaeded;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+  animation: bodyFade 0.7s ease-in-out;
+}
+
+@keyframes bodyFade {
+  from { opacity: 0; transform: scale(0.98); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Header */
+header {
+  background-color: #232f3e;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  animation: slideDown 0.6s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-80px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.logo {
+  color: #ff9900;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  position: relative;
+  animation: glow 2s infinite alternate ease-in-out;
+}
+
+/* Glow effect */
+@keyframes glow {
+  0% { text-shadow: 0 0 5px #ff9900; }
+  100% { text-shadow: 0 0 15px #ffae00; }
+}
+
+.logo span {
+  color: white;
+  font-weight: 400;
+}
+
+/* Content Section */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+
+  animation: fadeUp 0.9s ease-out;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.content h2 {
+  font-size: 2.2rem;
+  color: #111;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+  animation: softGlow 1.5s infinite alternate;
+}
+
+@keyframes softGlow {
+  0% { text-shadow: none; }
+  100% { text-shadow: 0 0 8px rgba(255, 153, 0, 0.4); }
+}
+
+.content p {
+  color: #555;
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  text-decoration: none;
+  color: #111;
+  border: 1px solid #a88734;
+  background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  transform: translateY(0);
+
+  /* Button fade-in stagger */
+  animation: fadeBtn 0.6s ease forwards;
+}
+
+@keyframes fadeBtn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hover VFX */
+.btn:hover {
+  background: linear-gradient(to bottom, #f0c14b, #ddb347);
+  box-shadow: 0 8px 18px rgba(240, 193, 75, 0.4);
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* Ripple effect on click */
+.btn:active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  animation: ripple 0.5s linear;
+}
+
+@keyframes ripple {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(18);
+  }
+}
+
+/* Footer */
+footer {
+  background-color: #232f3e;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9rem;
+  animation: fadeIn 0.8s ease-in both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

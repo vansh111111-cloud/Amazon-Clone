@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+
+  <!-- ✅ ADD THIS LINE HERE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Payment - <%= product.name %></title>
+  <link rel="stylesheet" href="/css/payment.css">
+  <style>
+    .txn-form {
+      margin-top: 20px;
+    }
+    .txn-form input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .txn-form button {
+      padding: 12px 20px;
+      background-color: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .txn-form button:hover {
+      background-color: #218838;
+    }
+    .info-text {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<%- include('partials/nav') %>
+ <%- include('partials/header') %>
+  <div class="payment-container">
+    <h2>Complete Your Payment</h2>
+
+    <div class="payment-details">
+      <img 
+        src="<%= product.images?.[0] || '/images/no-image.jpg' %>" 
+        alt="<%= product.name %>" 
+        class="product-img"
+      />
+      <h3><%= product.name %></h3>
+      <p>Quantity: <%= quantity %></p>
+      <p>Total Amount: ₹<%= product.price * quantity %></p>
+    </div>
+
+    <h3>Select Payment Method:</h3>
+    <div class="payment-options">
+      <!-- PhonePe -->
+      <a
+        href="upi://pay?pa=8397889019@ptyes&pn=Vansh%20Bainsla&am=<%= product.price * quantity %>&cu=INR&tn=Payment%20for%20<%= product.name %>"
+        class="payment-link"
+      >
+        💜 Pay via PhonePe
+      </a>
+      <br><br>
+
+      <!-- Paytm -->
+      <a
+        href="upi://pay?pa=8397889019@ptyes&pn=Vansh%20Bainsla&am=<%= product.price * quantity %>&cu=INR&tn=Payment%20for%20<%= product.name %>"
+        class="payment-link"
+      >
+        💰 Pay via Paytm UPI
+      </a>
+      <br><br>
+
+      <!-- Google Pay -->
+      <a
+        href="upi://pay?pa=8397889019@ptyes&pn=Vansh%20Bainsla&am=<%= product.price * quantity %>&cu=INR&tn=Payment%20for%20<%= product.name %>"
+        class="payment-link"
+      >
+        💳 Pay via Google Pay / UPI
+      </a>
+
+      <br><br>
+      <!-- Total Payable -->
+      <div class="total-pay">
+        <strong>Total:</strong> ₹<%= product.price * quantity %>
+      </div>
+
+      <!-- Pay Button -->
+      <button class="pay-now-btn"
+        onclick="window.location.href='upi://pay?pa=8397889019@ptyes&pn=Vansh%20Bainsla&am=<%= product.price * quantity %>&cu=INR&tn=Payment%20for%20<%= product.name %>'">
+        Pay ₹<%= product.price * quantity %>
+      </button>
+    </div>
+
+    <!-- Transaction ID Form -->
+    <div class="txn-form">
+      <div class="info-text">
+        After completing the payment, please enter your transaction ID below to confirm your order.
+      </div>
+      <form action="/orders/submit-txn" method="POST">
+        <input type="hidden" name="productId" value="<%= product._id %>">
+        <input type="hidden" name="quantity" value="<%= quantity %>">
+        <input type="hidden" name="totalAmount" value="<%= product.price * quantity %>">
+        <input type="text" name="transactionId" placeholder="Enter Transaction ID" required>
+        <button type="submit">Submit Transaction ID</button>
+      </form>
+    </div>
+
+  </div>
+</body>
+</html>
